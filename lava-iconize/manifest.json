@@ -1,0 +1,9 @@
+{
+  "id": "lava-iconize",
+  "name": "Иконайз",
+  "version": "1.0.0",
+  "description": "Иконки для заметок и папок: визуальное оглавление хранилища, свой значок у каждой заметки, поиск и быстрый переход.",
+  "author": "Lava; идея Obsidian Iconize (Florian Woelki, MIT)",
+  "minAppVersion": "0.6.0",
+  "isDesktopOnly": false
+}
