@@ -1,0 +1,9 @@
+{
+  "id": "lava-iconize",
+  "name": "Иконайз",
+  "version": "2.1.0",
+  "description": "Монохромные иконки для заметок и папок: Lucide (48) и Icon Brew (282), поиск по иконкам, свойство icon: во frontmatter, без цветных обложек. С ядром 1.1+ — иконки в списке файлов.",
+  "author": "Lava; иконки Lucide (ISC) и Icon Brew (iconbrew.com)",
+  "minAppVersion": "0.6.0",
+  "isDesktopOnly": false
+}
