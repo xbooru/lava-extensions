@@ -14,6 +14,7 @@
 1. Возьми `lava-starter/` — рабочий минимальный экран (`app.vault`, `app.storage`, view).
 2. Скопируй в `lava-<id>/`, поменяй `manifest.json` (`id`, `name`, `version`, `description`).
 3. Меняй `main.js`; проверь `node --check lava-<id>/main.js`.
+   Быстрый статический прогон по паспорту: `node scripts/check-extension.mjs lava-<id>` (манифест, синтаксис, запрещённые глобалы, `position:fixed`/`100vh`; это помощник, не замена приёмке на телефоне).
 4. Собери zip: `python pack-plugin.py lava-<id>` → `release/lava-<id>.zip`.
 5. Установи в Lava: Настройки → Плагины → «Установить плагин из .zip»; экран появится в левом меню → Плагины.
 6. Прогони на телефоне: полный экран, Home, тёмная/светлая тема, перезапуск, ошибок консоли нет.

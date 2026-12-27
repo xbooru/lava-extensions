@@ -8,6 +8,7 @@
 2. В `manifest.json` поменяй `id`, `name`, `version`, `description`.
 3. В `main.js` поменяй `id` во view и разметку внутри `mount`.
 4. Проверь синтаксис: `node --check lava-<имя>/main.js`.
+   И быстрый прогон по паспорту: `node scripts/check-extension.mjs lava-<имя>`.
 5. Собери zip: `python pack-plugin.py lava-<имя>` → `release/lava-<имя>.zip`.
 6. Установи: Настройки → **Плагины** → «Установить плагин из .zip».
 
