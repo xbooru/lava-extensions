@@ -69,6 +69,8 @@
     '.lava-iconize [hidden]{display:none !important;}',
     '.lava-iconize button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;box-sizing:border-box;}',
     '.lava-iconize .iz-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 14px calc(104px + env(safe-area-inset-bottom,0px));box-sizing:border-box;-webkit-overflow-scrolling:touch;}',
+    '.lava-iconize.is-home{box-sizing:border-box;padding-top:142px;padding-bottom:calc(140px + env(safe-area-inset-bottom,0px));}',
+    '.lava-iconize.is-home .iz-scroll{padding-bottom:24px;}',
     '.lava-iconize .iz-stats{margin:2px 2px 10px;color:var(--color-text-muted,#a3a3a3);font-size:12px;line-height:1.3;}',
     '.lava-iconize .iz-search{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 14px;padding:0 12px;border:1px solid var(--color-border,#3a3a3a);border-radius:12px;background:var(--color-surface-subtle,var(--color-surface,#2a2a2a));color:var(--color-text-muted,#a3a3a3);box-sizing:border-box;}',
     '.lava-iconize .iz-search:focus-within{border-color:var(--color-accent,#7992a0);}',
@@ -93,6 +95,7 @@
     '.lava-iconize .iz-arrow{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;color:var(--color-text-muted,#a3a3a3);opacity:.55;}',
     '.lava-iconize .iz-msg{margin:4px 2px 12px;color:var(--color-text-muted,#a3a3a3);font-size:13px;line-height:1.45;}',
     '.lava-iconize .iz-layer{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;box-sizing:border-box;padding:10px 14px calc(42px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;}',
+    '.lava-iconize.is-home .iz-layer{padding-bottom:24px;}',
     '.lava-iconize .iz-sheet{width:100%;box-sizing:border-box;color:var(--color-text,#d1d1d1);}',
     '.lava-iconize .iz-sheet__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;}',
     '.lava-iconize .iz-sheet__info{min-width:0;flex:1 1 auto;}',
@@ -279,6 +282,9 @@
     var doc = container.ownerDocument;
     var root = doc.createElement('div');
     root.className = 'lava-iconize';
+    try {
+      if (container.closest && container.closest('.lava-home-frame')) root.classList.add('is-home');
+    } catch (e) {}
     root.innerHTML = '<style>' + CSS + '</style>'
       + '<div class="iz-scroll">'
       + '<p class="iz-stats" data-stats></p>'
