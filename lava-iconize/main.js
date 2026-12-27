@@ -92,8 +92,8 @@
     '.lava-iconize .iz-meta{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-muted,#a3a3a3);font-size:11px;line-height:1.3;}',
     '.lava-iconize .iz-arrow{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;color:var(--color-text-muted,#a3a3a3);opacity:.55;}',
     '.lava-iconize .iz-msg{margin:4px 2px 12px;color:var(--color-text-muted,#a3a3a3);font-size:13px;line-height:1.45;}',
-    '.lava-iconize .iz-layer{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;background:rgba(0,0,0,.46);box-sizing:border-box;}',
-    '.lava-iconize .iz-sheet{width:100%;max-height:84%;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;border-top:1px solid var(--color-border,#3a3a3a);background:var(--color-surface-raised,var(--color-surface,#2a2a2a));color:var(--color-text,#d1d1d1);padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.25);box-sizing:border-box;-webkit-overflow-scrolling:touch;}',
+    '.lava-iconize .iz-layer{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;box-sizing:border-box;padding:10px 14px calc(42px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;}',
+    '.lava-iconize .iz-sheet{width:100%;box-sizing:border-box;color:var(--color-text,#d1d1d1);}',
     '.lava-iconize .iz-sheet__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;}',
     '.lava-iconize .iz-sheet__info{min-width:0;flex:1 1 auto;}',
     '.lava-iconize .iz-sheet__eyebrow{margin-bottom:2px;color:var(--color-text-muted,#a3a3a3);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;}',
@@ -292,6 +292,7 @@
     loadMaps(app);
 
     var statsEl = root.querySelector('[data-stats]');
+    var scrollEl = root.querySelector('.iz-scroll');
     var listsEl = root.querySelector('[data-lists]');
     var searchEl = root.querySelector('[data-search]');
     var layerEl = root.querySelector('[data-layer]');
@@ -319,6 +320,7 @@
     function closeSheet() {
       state.sheet = null;
       layerEl.hidden = true;
+      scrollEl.hidden = false;
       while (layerEl.firstChild) layerEl.removeChild(layerEl.firstChild);
     }
 
@@ -484,7 +486,9 @@
     function openSheet(path, kind, title) {
       state.sheet = { path: path, kind: kind, title: title };
       renderSheet();
+      scrollEl.hidden = true;
       layerEl.hidden = false;
+      layerEl.scrollTop = 0;
       try {
         var closeBtn = layerEl.querySelector('.iz-iconbtn');
         if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus({ preventScroll: true });
@@ -673,9 +677,6 @@
     searchEl.addEventListener('input', function () {
       state.query = searchEl.value || '';
       renderLists();
-    });
-    layerEl.addEventListener('click', function (ev) {
-      if (ev.target === layerEl) closeSheet();
     });
     layerEl.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') closeSheet();
