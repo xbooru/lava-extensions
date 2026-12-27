@@ -73,12 +73,6 @@
       }
     });
     edges.forEach(function (e) { e.source.degree++; e.target.degree++; });
-    var viewList = app.workspace && typeof app.workspace.listPluginViews === 'function' ? (app.workspace.listPluginViews() || []) : [];
-    viewList.forEach(function (view) {
-      var hid = 'view:' + view.id;
-      var hn = { id: hid, viewId: view.id, pluginName: view.pluginName, viewName: view.viewName, path: null, title: view.title, kind: 'plugin', color: GOLD, degree: 0, anchor: { x: 0, y: 0 }, bx: 0, by: 0, px: 0, py: 0, sr: 5, phase: hash(hid) * 6.283 };
-      nodes.push(hn); map.set(hn.id, hn);
-    });
     return { nodes: nodes, edges: edges };
   }
 
@@ -352,13 +346,6 @@
     }
     function toggleNode(n) {
       if (!n) { S.selected = null; return; }
-      if (n.kind === 'plugin') {
-        S.selected = n; recordUse(n);
-        if (n.viewId && app.workspace && typeof app.workspace.openPluginView === 'function') {
-          app.workspace.openPluginView(n.viewId).then(function (ok) { if (!ok) { S.notice = 'Ядро не смогло открыть экран: ' + n.title; S.noticeUntil = S.time + 5000; } }).catch(function () {});
-        }
-        return;
-      }
       if (n.path && app.vault) { recordUse(n); app.vault.open(n.path); }
     }
     canvas.addEventListener('pointerdown', function (ev) {
