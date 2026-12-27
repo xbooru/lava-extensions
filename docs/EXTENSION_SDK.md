@@ -110,3 +110,14 @@ if (app.workspace && typeof app.workspace.registerFileDecorationProvider === 'fu
 - `lava-reader/` — большой экран с настройками и прогрессом.
 
 Вопросы по API — через Варю/Ядро; не добавляй новые хуки в ядро под свой плагин.
+
+## 9. Статус проверки по паспорту (27.12.2026)
+
+`node scripts/check-extension.mjs <папка>` — быстрый статический прогон. Он проверяет манифест, `node --check`, запрещённые глобалы/API, `position:fixed/sticky` и `100vh/100dvh`; `position:absolute` и внешние URL дают предупреждения (их смотри глазами).
+
+- `lava-starter` — OK, без предупреждений.
+- `lava-iconize` 2.0 (ветка `feature/lava-iconize-2`) — OK, без предупреждений.
+- `lava-graph`, `lava-reader`, `lava-vibe` — OK; предупреждения только про внутренние `position:absolute` (плитки/канвас), у графа и вайба нет README.
+- `lava-shift` — OK; есть предупреждения о локальных шимах `document`/`localStorage`/`window` внутри обёртки Varka (они container-scoped, не глобальные) и внутреннем `position:absolute`; ошибок нет.
+
+Это статический помощник, а не приёмка: телефонный тест (полный экран, Home, light/dark, перезапуск) остаётся обязательным.

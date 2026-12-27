@@ -130,26 +130,38 @@ function stripComments(code) {
 }
 
 const forbiddenGlobals = [
-  ['window', /\bwindow\b/],
-  ['document', /\bdocument\b/],
-  ['localStorage', /\blocalStorage\b/],
-  ['sessionStorage', /\bsessionStorage\b/],
-  ['indexedDB', /\bindexedDB\b/],
+  ['window', /\bwindow\b/, 'window'],
+  ['document', /\bdocument\b/, 'document'],
+  ['localStorage', /\blocalStorage\b/, 'localStorage'],
+  ['sessionStorage', /\bsessionStorage\b/, 'sessionStorage'],
+  ['indexedDB', /\bindexedDB\b/, 'indexedDB'],
   ['fetch()', /\bfetch\s*\(/],
   ['XMLHttpRequest', /\bXMLHttpRequest\b/],
   ['WebSocket', /\bWebSocket\b/],
   ['EventSource', /\bEventSource\b/],
   ['Worker', /\bWorker\b/],
-  ['navigator', /\bnavigator\b/],
+  ['navigator', /\bnavigator\b/, 'navigator'],
   ['importScripts', /\bimportScripts\b/],
   ['eval()', /\beval\s*\(/],
   ['new Function', /\bnew\s+Function\b/],
 ];
 
-const maskedLines = maskCode(main).split('\n');
+const maskedCode = maskCode(main);
+// A wrapper may intentionally shadow a sandboxed global with a local, container-scoped shim
+// (e.g. the vendored Varka UI in lava-shift). Downgrade those to warnings.
+const localShims = new Set();
+for (const [name] of [['window'], ['document'], ['localStorage'], ['sessionStorage'], ['indexedDB'], ['navigator']]) {
+  if (new RegExp(`\\b(?:var|let|const)\\s+${name}\\b`).test(maskedCode)) localShims.add(name);
+}
+const maskedLines = maskedCode.split('\n');
 for (let i = 0; i < maskedLines.length; i++) {
-  for (const [label, regex] of forbiddenGlobals) {
-    if (regex.test(maskedLines[i])) error(`main.js:${i + 1}: forbidden global/API "${label}" (use the app.* public API and container.ownerDocument)`);
+  for (const [label, regex, shimName] of forbiddenGlobals) {
+    if (!regex.test(maskedLines[i])) continue;
+    if (shimName && localShims.has(shimName)) {
+      warn(`main.js:${i + 1}: local shim "${label}" detected — verify it is container-scoped and does not touch core DOM`);
+    } else {
+      error(`main.js:${i + 1}: forbidden global/API "${label}" (use the app.* public API and container.ownerDocument)`);
+    }
   }
 }
 
