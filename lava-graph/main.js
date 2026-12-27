@@ -24,12 +24,6 @@
     '.lv-theme-card.is-active{border-color:rgba(255,218,150,0.7);box-shadow:0 0 0 1px rgba(255,218,150,0.2) inset;}',
     '.lv-theme-card.is-active:after{content:"✓";position:absolute;top:10px;right:10px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:rgba(255,218,150,0.92);color:#18212a;font-size:11px;font-weight:700;}',
   ].join('\n');
-  var HUBS = [
-    { id: 'plugin:video', title: 'Видео', anchor: { x: -0.68, y: -0.10 } },
-    { id: 'plugin:graph', title: 'Граф', anchor: { x: 0.68, y: -0.28 } },
-    { id: 'plugin:shift', title: 'График смен', anchor: { x: -0.50, y: 0.62 } },
-    { id: 'plugin:reader', title: 'Читалка', anchor: { x: 0.62, y: 0.48 } },
-  ];
   var PALETTE = [[101, 231, 255], [103, 255, 207], [147, 184, 255], [255, 183, 213], [201, 170, 255], [128, 240, 224]];
   var GOLD = [255, 214, 142], BLUE = [117, 231, 255];
   // Темы графа. «Созвездие» — сохранённая структура 1.5.0 по умолчанию.
@@ -79,20 +73,11 @@
       }
     });
     edges.forEach(function (e) { e.source.degree++; e.target.degree++; });
-    var top = nodes.slice().sort(function (a, b) { return b.degree - a.degree || a.title.localeCompare(b.title); });
-    var viewList = app.workspace && typeof app.workspace.listPluginViews === 'function' ? app.workspace.listPluginViews() : [];
-    if (!viewList.length) viewList = HUBS.map(function (h) { return { id: h.id, title: h.title, pluginName: h.title, viewName: h.title }; });
-    viewList.forEach(function (view, hi) {
+    var viewList = app.workspace && typeof app.workspace.listPluginViews === 'function' ? (app.workspace.listPluginViews() || []) : [];
+    viewList.forEach(function (view) {
       var hid = 'view:' + view.id;
       var hn = { id: hid, viewId: view.id, pluginName: view.pluginName, viewName: view.viewName, path: null, title: view.title, kind: 'plugin', color: GOLD, degree: 0, anchor: { x: 0, y: 0 }, bx: 0, by: 0, px: 0, py: 0, sr: 5, phase: hash(hid) * 6.283 };
       nodes.push(hn); map.set(hn.id, hn);
-      if (top.length) {
-        var count = Math.min(top.length, 3);
-        for (var p = 0; p < count; p++) {
-          var target = top[(hi * 2 + p * 3) % top.length];
-          if (addEdge(hn, target, 'hub')) { hn.degree++; target.degree++; }
-        }
-      }
     });
     return { nodes: nodes, edges: edges };
   }
@@ -161,7 +146,7 @@
         }
         for (i = 0; i < edges.length; i++) {
           var e = edges[i], A = e.source, B = e.target, ex = B.x - A.x, ey = B.y - A.y, ed = Math.sqrt(ex * ex + ey * ey) || .001;
-          var len = ideal * (e.kind === 'hub' ? 1.2 : 1.0), pull = (ed - len) * (e.kind === 'hub' ? 0.022 : 0.06), px = ex / ed * pull, py = ey / ed * pull;
+          var len = ideal, pull = (ed - len) * 0.06, px = ex / ed * pull, py = ey / ed * pull;
           A.fx += px; A.fy += py; B.fx -= px; B.fy -= py;
         }
         for (i = 0; i < n; i++) {
@@ -240,16 +225,16 @@
         ctx.beginPath(); ctx.arc(w / 2 + T.x + st.x * w * 0.50 * T.k, h / 2 + T.y + st.y * h * 0.50 * T.k, Math.max(0.4, st.size * (0.65 + 0.45 * heat) * T.k), 0, Math.PI * 2); ctx.fill();
       }
 
-      // Связи: настоящее внутреннее ссылки заметок + золотые лучи от плагинов.
+      // Связи: только реальные внутренние ссылки заметок.
       S.edges.forEach(function (e, ei) {
         var a = e.source, b = e.target, dx = b.px - a.px, dy = b.py - a.py, dist = Math.sqrt(dx * dx + dy * dy) || 1;
-        var bend = (e.kind === 'hub' ? 0.07 : 0.13) * (ei % 2 ? 1 : -1) * Math.min(dist, 180);
+        var bend = 0.13 * (ei % 2 ? 1 : -1) * Math.min(dist, 180);
         e.qx = (a.px + b.px) / 2 - dy / dist * bend; e.qy = (a.py + b.py) / 2 + dx / dist * bend;
         var hi = S.hover && (S.hover === a || S.hover === b) || S.selected && (S.selected === a || S.selected === b);
         var dim = S.hover && !hi || S.selected && !hi;
-        var cc = e.kind === 'hub' ? theme.gold : theme.edge;
-        var alpha = Math.min(1, (e.kind === 'hub' ? 0.20 : 0.27 + Math.min(0.18, e.source.degree * 0.02)) * (0.50 + 0.75 * heat) * (hi ? 2.1 : dim ? 0.25 : 1));
-        var width = (e.kind === 'hub' ? 0.8 : 1.0 + Math.min(0.9, e.source.degree * 0.05)) * (0.65 + 0.55 * heat) * (hi ? 1.45 : 1);
+        var cc = theme.edge;
+        var alpha = Math.min(1, (0.27 + Math.min(0.18, e.source.degree * 0.02)) * (0.50 + 0.75 * heat) * (hi ? 2.1 : dim ? 0.25 : 1));
+        var width = (1.0 + Math.min(0.9, e.source.degree * 0.05)) * (0.65 + 0.55 * heat) * (hi ? 1.45 : 1);
         ctx.strokeStyle = rgb(cc, alpha * 0.16); ctx.lineWidth = width * 6; ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.quadraticCurveTo(e.qx, e.qy, b.px, b.py); ctx.stroke();
         ctx.strokeStyle = rgb(cc, alpha); ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.quadraticCurveTo(e.qx, e.qy, b.px, b.py); ctx.stroke();
       });
@@ -369,15 +354,7 @@
       if (!n) { S.selected = null; return; }
       if (n.kind === 'plugin') {
         S.selected = n; recordUse(n);
-        var isGraph = n.title === 'Граф' || n.viewName === 'Граф' || n.pluginName === 'Граф';
-        if (isGraph && app.workspace && typeof app.workspace.requestArea === 'function') {
-          S.notice = 'Граф просит ядро развернуть экран…'; S.noticeUntil = S.time + 8000;
-          app.workspace.requestArea('workspace', 'Граф — живой граф, нужен простор').then(function (res) {
-            try { app.console.log('requestArea workspace →', res); } catch (e) {}
-            if (!res.granted) { S.notice = 'Ядро отказало: ' + res.reason; S.noticeUntil = S.time + 12000; }
-            else { S.notice = 'Ядро разрешило: ' + res.reason; S.noticeUntil = S.time + 4000; }
-          }).catch(function (err) { S.notice = 'Ядро ответило ошибкой: ' + (err && err.message ? err.message : String(err)); S.noticeUntil = S.time + 12000; });
-        } else if (n.viewId && app.workspace && typeof app.workspace.openPluginView === 'function') {
+        if (n.viewId && app.workspace && typeof app.workspace.openPluginView === 'function') {
           app.workspace.openPluginView(n.viewId).then(function (ok) { if (!ok) { S.notice = 'Ядро не смогло открыть экран: ' + n.title; S.noticeUntil = S.time + 5000; } }).catch(function () {});
         }
         return;
