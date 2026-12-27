@@ -116,7 +116,7 @@ if (app.workspace && typeof app.workspace.registerFileDecorationProvider === 'fu
 
 ## 9. Статус проверки по паспорту (27.12.2026)
 
-`node scripts/check-extension.mjs <папка>` — быстрый статический прогон. Он проверяет манифест, `node --check`, запрещённые глобалы/API, `position:fixed/sticky` и `100vh/100dvh`; `position:absolute` и внешние URL дают предупреждения (их смотри глазами).
+`node scripts/check-extension.mjs <папка>` — быстрый статический прогон. Он проверяет манифест, `node --check`, запрещённые глобалы/API, `position:fixed/sticky` и `100vh/100dvh`; `position:absolute`, внешние URL и **непрозрачный фон у CSS-классов с `tile`/`option`/`icon`** (правило п.5 о серых обложках) дают предупреждения — их смотри глазами.
 
 - `lava-starter` — OK, без предупреждений.
 - `lava-iconize` 2.1 (ветка `feature/lava-iconize-3`) — OK, без предупреждений.

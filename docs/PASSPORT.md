@@ -63,7 +63,7 @@ node scripts/check-extension.mjs lava-<id>
 python pack-plugin.py lava-<id>
 ```
 
-Проверяльщик — статический помощник: манифест, `node --check`, запрещённые глобалы, `position:fixed/sticky`, `100vh/100dvh`. Он не заменяет приёмку на телефоне. На 27.12.2026 все официальные бесплатные расширения (`lava-graph`, `lava-shift`, `lava-reader`, `lava-vibe`, `lava-iconize` 2.1, `lava-starter`) проходят его с 0 ошибок; предупреждения — только про внутренние `absolute`, README и локальные шимы Varka в Shift.
+Проверяльщик — статический помощник: манифест, `node --check`, запрещённые глобалы, `position:fixed/sticky`, `100vh/100dvh` и **непрозрачный фон у классов `tile`/`option`/`icon`** (напоминание о п.5). Он не заменяет приёмку на телефоне. На 27.12.2026 все официальные бесплатные расширения (`lava-graph`, `lava-shift`, `lava-reader`, `lava-vibe`, `lava-iconize` 2.1, `lava-starter`) проходят его с 0 ошибок; предупреждения — только про внутренние `absolute`, README и локальные шимы Varka в Shift. Iconize 2.0 давал бы предупреждения о фонах `.iz-tile`/`.iz-option` — в 2.1 они уже прозрачные.
 
 ## 7. Живые примеры
 

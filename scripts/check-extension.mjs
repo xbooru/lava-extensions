@@ -177,6 +177,29 @@ for (let i = 0; i < rawLines.length; i++) {
   }
 }
 
+// Passport rule 5: no gray/colored covers around icons. Scan CSS-like rules and
+// remember the final background per icon/tile/option class (later rules win).
+const lastCoverBackground = new Map();
+const cssRule = /([^{}]+)\{([^{}]*)\}/g;
+let cssMatch;
+while ((cssMatch = cssRule.exec(rawCode))) {
+  const selector = cssMatch[1];
+  const declaration = cssMatch[2];
+  const backgrounds = [...declaration.matchAll(/background(?:-color)?\s*:\s*([^;]+)/gi)];
+  if (!backgrounds.length) continue;
+  const classes = [...selector.matchAll(/\.([A-Za-z0-9_-]*(?:tile|option|icon)[A-Za-z0-9_-]*)/gi)]
+    .map((hit) => hit[1].toLowerCase());
+  for (const cls of new Set(classes)) {
+    lastCoverBackground.set(cls, backgrounds[backgrounds.length - 1][1].trim());
+  }
+}
+const transparentBackground = /^(?:transparent|none|unset|initial|inherit|rgba?\(\s*0\s*,\s*0\s*,\s*0\s*(?:,\s*0\s*)?\)|#[0-9a-f]{6}00)$/i;
+for (const [cls, value] of lastCoverBackground) {
+  if (!transparentBackground.test(value)) {
+    warn(`CSS .${cls}: background "${value}" — gray/colored covers around icons are forbidden by passport (п.5); icon buttons must be background-free`);
+  }
+}
+
 console.log(`Passport check: ${target}`);
 if (errors.length) {
   console.log(`  ERRORS (${errors.length}):`);
