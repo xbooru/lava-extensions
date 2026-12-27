@@ -6,6 +6,7 @@
 - `lava-shift/` — График смен
 - `lava-reader/` — Читалка
 - `lava-vibe/` — Сделай вайбово
+- `lava-starter/` — минимальный шаблон расширения для авторов; паспорт API — `docs/EXTENSION_SDK.md`
 
 В `screenshots/` — превью для карточек каталога, в `release/` — собранные `.zip` для публикации.
 

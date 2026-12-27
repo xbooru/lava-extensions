@@ -1,0 +1,9 @@
+{
+  "id": "lava-starter",
+  "name": "Стартер Lava",
+  "version": "0.1.0",
+  "description": "Шаблон расширения Lava: свой экран, app.vault и app.storage. Копируй, меняй имя и делай своё.",
+  "author": "Lava",
+  "minAppVersion": "0.6.0",
+  "isDesktopOnly": false
+}
