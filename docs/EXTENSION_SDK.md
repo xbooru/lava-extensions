@@ -125,3 +125,5 @@ if (app.workspace && typeof app.workspace.registerFileDecorationProvider === 'fu
 - `lava-shift` — OK; есть предупреждения о локальных шимах `document`/`localStorage`/`window` внутри обёртки Varka (они container-scoped, не глобальные) и внутреннем `position:absolute`; ошибок нет.
 
 Это статический помощник, а не приёмка: телефонный тест (полный экран, Home, light/dark, перезапуск) остаётся обязательным.
+
+**Кандидат в main:** ветка `release/next` (паспорт + `lava-starter` + проверяльщик + Iconize 2.1). В ней все шесть бесплатных расширений проходят проверяльщик; `main` не трогаем до слова Андрея. Ядро-кандидат для preview — ветка `fix/attachments-unblock` (SDK 1.1 + разблокированные локальные вложения + панель форматирования без наложения на FAB).
