@@ -8,6 +8,8 @@
 - `lava-vibe/` — Сделай вайбово
 - `lava-starter/` — минимальный шаблон расширения для авторов; паспорт API — `docs/EXTENSION_SDK.md`
 
+**Паспорт камня:** [docs/PASSPORT.md](docs/PASSPORT.md) — что можно, чего нельзя, как публиковать и как просить изменения ядра. Подробный справочник: [docs/EXTENSION_SDK.md](docs/EXTENSION_SDK.md). Проверка папки расширения: `node scripts/check-extension.mjs lava-<id>`.
+
 В `screenshots/` — превью для карточек каталога, в `release/` — собранные `.zip` для публикации.
 
 Сборка одного расширения:
