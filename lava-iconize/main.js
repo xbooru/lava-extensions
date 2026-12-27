@@ -92,7 +92,7 @@
     '.lava-iconize .iz-meta{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-muted,#a3a3a3);font-size:11px;line-height:1.3;}',
     '.lava-iconize .iz-arrow{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;color:var(--color-text-muted,#a3a3a3);opacity:.55;}',
     '.lava-iconize .iz-msg{margin:4px 2px 12px;color:var(--color-text-muted,#a3a3a3);font-size:13px;line-height:1.45;}',
-    '.lava-iconize .iz-layer{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;background:rgba(0,0,0,.46);box-sizing:border-box;}',
+    '.lava-iconize .iz-layer{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;background:rgba(0,0,0,.46);box-sizing:border-box;}',
     '.lava-iconize .iz-sheet{width:100%;max-height:84%;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;border-top:1px solid var(--color-border,#3a3a3a);background:var(--color-surface-raised,var(--color-surface,#2a2a2a));color:var(--color-text,#d1d1d1);padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.25);box-sizing:border-box;-webkit-overflow-scrolling:touch;}',
     '.lava-iconize .iz-sheet__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;}',
     '.lava-iconize .iz-sheet__info{min-width:0;flex:1 1 auto;}',
@@ -699,8 +699,8 @@
       }
       app.workspace.registerView({
         id: 'iconize',
-        name: 'Иконайз',
-        icon: 'sparkles',
+        name: 'Иконки',
+        icon: 'book',
         render: function (container) { mount(container, app); }
       });
     },
