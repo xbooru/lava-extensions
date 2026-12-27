@@ -62,12 +62,12 @@ node scripts/check-extension.mjs lava-<id>
 python pack-plugin.py lava-<id>
 ```
 
-Проверяльщик — статический помощник: манифест, `node --check`, запрещённые глобалы, `position:fixed/sticky`, `100vh/100dvh`. Он не заменяет приёмку на телефоне. На 27.12.2026 все официальные бесплатные расширения (`lava-graph`, `lava-shift`, `lava-reader`, `lava-vibe`, `lava-iconize` 2.0, `lava-starter`) проходят его с 0 ошибок; предупреждения — только про внутренние `absolute`, README и локальные шимы Varka в Shift.
+Проверяльщик — статический помощник: манифест, `node --check`, запрещённые глобалы, `position:fixed/sticky`, `100vh/100dvh`. Он не заменяет приёмку на телефоне. На 27.12.2026 все официальные бесплатные расширения (`lava-graph`, `lava-shift`, `lava-reader`, `lava-vibe`, `lava-iconize` 2.1, `lava-starter`) проходят его с 0 ошибок; предупреждения — только про внутренние `absolute`, README и локальные шимы Varka в Shift.
 
 ## 7. Живые примеры
 
 - `lava-starter/` — минимальный шаблон (экран, заметки, storage, Home-отступы).
-- `lava-iconize/` (ветка `feature/lava-iconize-2`) — SDK 1.1: 48 линейных Lucide-иконок, цвета, поиск, `app.storage`, провайдер для меню.
+- `lava-iconize/` (ветка `feature/lava-iconize-3`, версия 2.1) — SDK 1.1: Lucide (48) + Icon Brew (282), поиск по иконкам, `icon:` во frontmatter, `app.storage`, провайдер для меню без цветных обложек.
 - `lava-vibe/`, `lava-reader/`, `lava-graph/`, `lava-shift/` — рабочие расширения в этом репозитории.
 
 Коротко: **камень — читай паспорт, расширение — подстраивайся; не подстраивается — не идём в прод, а камень не трогаем.**

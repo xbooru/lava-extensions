@@ -82,7 +82,7 @@ if (app.workspace && typeof app.workspace.registerFileDecorationProvider === 'fu
 - Ядро валидирует SVG (запрещены script/foreignObject/iframe/image/style/link/meta/on*/href/src/style=/url()/@import/javascript:/data:/внешние URL/обратные слэши) и цвет (`#hex`, `rgb[a]`, `var(--token)`). Мусор/ошибка → дефолт, ядро не падает.
 - На старом `core-1.0.0` метода нет — обязательно проверяй наличие; экран расширения при этом продолжает работать.
 - Само расширение рисует свои иконки того же набора в своём экране (inline SVG через DOM); для меню отдаёт валидированный data-URL.
-- Живой эталон: `lava-iconize/main.js` (ветка `feature/lava-iconize-2`): 48 Lucide-иконок, выбор цвета, `app.storage`.
+- Живой эталон: `lava-iconize/main.js` (ветка `feature/lava-iconize-3`, версия 2.1): Lucide (48) и Icon Brew (282), поиск по иконкам, `icon:` во frontmatter, `app.storage`; без эмодзи и цветных обложек.
 
 ## 6. Правила кода и UX
 
@@ -107,7 +107,7 @@ if (app.workspace && typeof app.workspace.registerFileDecorationProvider === 'fu
 ## 8. Эталонные примеры
 
 - `lava-starter/` — минимальный шаблон (этот репозиторий).
-- `lava-iconize/` (ветка `feature/lava-iconize-2`) — SDK 1.1, Lucide-иконки, `app.storage`, Home-отступы.
+- `lava-iconize/` (ветка `feature/lava-iconize-3`, версия 2.1) — SDK 1.1, Lucide + Icon Brew, frontmatter `icon:`, поиск, `app.storage`, Home-отступы.
 - `lava-vibe/` — минимальный офлайн-экран настроения.
 - `lava-reader/` — большой экран с настройками и прогрессом.
 
@@ -118,7 +118,7 @@ if (app.workspace && typeof app.workspace.registerFileDecorationProvider === 'fu
 `node scripts/check-extension.mjs <папка>` — быстрый статический прогон. Он проверяет манифест, `node --check`, запрещённые глобалы/API, `position:fixed/sticky` и `100vh/100dvh`; `position:absolute` и внешние URL дают предупреждения (их смотри глазами).
 
 - `lava-starter` — OK, без предупреждений.
-- `lava-iconize` 2.0 (ветка `feature/lava-iconize-2`) — OK, без предупреждений.
+- `lava-iconize` 2.1 (ветка `feature/lava-iconize-3`) — OK, без предупреждений.
 - `lava-graph`, `lava-reader`, `lava-vibe` — OK; предупреждения только про внутренние `position:absolute` (плитки/канвас), у графа и вайба нет README.
 - `lava-shift` — OK; есть предупреждения о локальных шимах `document`/`localStorage`/`window` внутри обёртки Varka (они container-scoped, не глобальные) и внутреннем `position:absolute`; ошибок нет.
 
