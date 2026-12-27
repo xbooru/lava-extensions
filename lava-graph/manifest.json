@@ -1,0 +1,9 @@
+{
+  "id": "lava-graph",
+  "name": "Граф",
+  "version": "1.7.1",
+  "description": "Граф связей заметок: сила притяжения, перетаскивание узлов, щипок для масштаба, связи по тегам.",
+  "author": "Lava",
+  "minAppVersion": "0.6.0",
+  "isDesktopOnly": false
+}

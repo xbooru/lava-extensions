@@ -1,0 +1,9 @@
+{
+  "id": "lava-reader",
+  "name": "Читалка",
+  "version": "1.0.2",
+  "description": "Читает заметки Lava как книгу: главы, шрифт, тема, яркость, содержание и прогресс чтения.",
+  "author": "Lava",
+  "minAppVersion": "0.1.0",
+  "isDesktopOnly": false
+}

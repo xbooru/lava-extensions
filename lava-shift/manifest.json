@@ -1,0 +1,9 @@
+﻿{
+  "id": "lava-shift",
+  "name": "График смен",
+  "version": "1.0.1",
+  "description": "Бесплатный трекер смен на основе Varka 2.3.0: календарь, день/ночь, доплаты, итоги и журнал. Данные хранятся в Lava; журнал Varka переносится импортом JSON.",
+  "author": "Lava",
+  "minAppVersion": "0.6.0",
+  "isDesktopOnly": false
+}

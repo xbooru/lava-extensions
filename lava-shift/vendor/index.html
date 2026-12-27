@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#20211f" />
+    <title>График смен</title>
+    <link rel="manifest" href="/app/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/app/icon.png" />
+    <link rel="stylesheet" href="/app/styles.css?v=230" />
+    <script src="/app/config.js?v=230" defer></script>
+    <script src="/app/bonus.js?v=230" defer></script>
+    <script src="/app/main.js?v=231" defer></script>
+    <script src="/app/install.js?v=231" defer></script>
+    <link rel="canonical" href="https://varka.xboo.ru/app/" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="orb one"></div>
+      <div class="orb two"></div>
+      <div class="orb three"></div>
+    </div>
+    <button class="top menu" id="menu" aria-label="Меню">☰</button
+    ><button class="top info" id="info" aria-label="Статистика">!</button>
+    <main>
+      <header>
+        <p>отпусти прошлое —<br />начни с чистого листа.</p>
+        <div class="heading">
+          <div>
+            <button id="prev" aria-label="Предыдущий месяц">‹</button
+            ><span id="year"></span
+            ><button id="next" aria-label="Следующий месяц">›</button>
+          </div>
+          <h1 id="month"></h1>
+        </div>
+      </header>
+      <section class="calendar">
+        <div class="week">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span
+          ><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+        <div id="days"></div>
+      </section>
+      <button class="choice" id="choice">
+        <span id="icon"></span><span id="work"></span><small id="mode"></small>
+      </button>
+      <div class="stats">
+        <span id="count"></span><span id="premium"></span>
+      </div>
+      <noscript>Включите JavaScript.</noscript>
+    </main>
+    <div class="wallet" id="wallet">
+      <button class="todaySum" id="todaySum"></button
+      ><button class="total" id="total" aria-label="Журнал"></button>
+    </div>
+    <dialog id="sheet">
+      <div class="head">
+        <h2 id="title"></h2>
+        <button class="cross" id="close" aria-label="Закрыть">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <input type="file" id="import" accept=".json,application/json" hidden />
+    <div class="banner" id="updateBar" hidden>
+      Новая версия. <button id="updateNow">Обновить</button>
+      <button id="updateLater">Позже</button>
+    </div>
+  </body>
+</html>
